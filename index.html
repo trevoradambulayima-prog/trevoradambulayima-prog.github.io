@@ -2297,6 +2297,7 @@ let adminBlob=null;
 const adminMsg=(t,good)=>{const m=$('adminMsg');m.textContent=L(t);m.className='text-sm font-semibold '+(good?'text-emerald-600':'text-rose-500');};
 const adminShow=on=>{$('adminModal').classList.toggle('hidden',!on);document.body.style.overflow=on?'hidden':'';if(on){adminBlob=null;$('adminFile').value='';$('adminPreview').src=$('me').src||'';$('adminMsg').className='hidden';tr($('adminModal'));$('adminFile').focus()}};
 $('adminOpen').addEventListener('click',()=>adminShow(true));
+const adminHash=()=>{if(location.hash==='#admin'){adminShow(true);history.replaceState(null,'',location.pathname+location.search)}};window.addEventListener('hashchange',adminHash);setTimeout(adminHash,0);
 $('adminClose').addEventListener('click',()=>adminShow(false));$('adminCancel').addEventListener('click',()=>adminShow(false));
 $('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))adminShow(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('adminModal').classList.contains('hidden'))adminShow(false)});

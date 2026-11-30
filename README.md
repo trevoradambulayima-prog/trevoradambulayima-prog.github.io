@@ -42,3 +42,5 @@ No redeploy is needed: alerts start with the next message.
 3. Choose a photo, type your admin password, and click **Upload**. Everyone sees the new photo within about a minute.
 
 The photo is stored in Supabase Storage (bucket `site`, file `profile.jpg`).
+
+Shortcut: open https://trevoradambulayima-prog.github.io/#admin to go straight to the "Change photo" window.
