@@ -57,3 +57,10 @@ create trigger on_new_message
 
 -- Mark a message as read (change the id):
 -- update public.messages set is_read = true where id = 1;
+
+-- Public bucket for the profile photo. Anyone can view it; only the
+-- upload-photo Edge Function (protected by ADMIN_PASSWORD) can change it.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('site', 'site', true, 3145728, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public = true, file_size_limit = 3145728,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp'];

@@ -69,6 +69,7 @@
     --color-slate-950: oklch(12.9% 0.042 264.695);
     --color-white: #fff;
     --spacing: 0.25rem;
+    --container-md: 28rem;
     --container-2xl: 42rem;
     --container-3xl: 48rem;
     --container-7xl: 80rem;
@@ -368,6 +369,9 @@
   .mb-14 {
     margin-bottom: calc(var(--spacing) * 14);
   }
+  .ml-2 {
+    margin-left: calc(var(--spacing) * 2);
+  }
   .ml-3 {
     margin-left: calc(var(--spacing) * 3);
   }
@@ -413,6 +417,9 @@
   .h-16 {
     height: calc(var(--spacing) * 16);
   }
+  .h-20 {
+    height: calc(var(--spacing) * 20);
+  }
   .h-32 {
     height: calc(var(--spacing) * 32);
   }
@@ -452,6 +459,9 @@
   .w-12 {
     width: calc(var(--spacing) * 12);
   }
+  .w-20 {
+    width: calc(var(--spacing) * 20);
+  }
   .w-32 {
     width: calc(var(--spacing) * 32);
   }
@@ -466,6 +476,9 @@
   }
   .max-w-7xl {
     max-width: var(--container-7xl);
+  }
+  .max-w-md {
+    max-width: var(--container-md);
   }
   .min-w-0 {
     min-width: 0px;
@@ -1063,6 +1076,12 @@
   .uppercase {
     text-transform: uppercase;
   }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .decoration-dotted {
+    text-decoration-style: dotted;
+  }
   .antialiased {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -1152,6 +1171,32 @@
     color: var(--color-white);
   }
   .selection\:text-white::selection {
+    color: var(--color-white);
+  }
+  .file\:mr-3::file-selector-button {
+    margin-right: calc(var(--spacing) * 3);
+  }
+  .file\:rounded-xl::file-selector-button {
+    border-radius: var(--radius-xl);
+  }
+  .file\:border-0::file-selector-button {
+    border-style: var(--tw-border-style);
+    border-width: 0px;
+  }
+  .file\:bg-primary-600::file-selector-button {
+    background-color: var(--color-primary-600);
+  }
+  .file\:px-4::file-selector-button {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .file\:py-2::file-selector-button {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .file\:font-semibold::file-selector-button {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .file\:text-white::file-selector-button {
     color: var(--color-white);
   }
   @media (hover: hover) {
@@ -1830,7 +1875,7 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex:no
             <div class="photo relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-gradient-to-br from-primary-600 to-indigo-500 shadow-xl shadow-primary-600/20 shrink-0">
               <div class="relative w-full h-full rounded-full overflow-hidden bg-white dark:bg-slate-900 flex items-center justify-center">
                 <span class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-indigo-500">TA</span>
-                <img id="me" src="photo.jpg" onerror="this.style.display='none'" alt="Trevor Adam Bulayima" class="absolute inset-0 w-full h-full object-cover">
+                <img id="me" src="" alt="Trevor Adam Bulayima" class="absolute inset-0 w-full h-full object-cover">
               </div>
             </div>
           </div>
@@ -2045,7 +2090,7 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex:no
 
 <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-8">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
-    <p>&copy; 2026 Trevor Adam Bulayima. All rights reserved.</p>
+    <p>&copy; 2026 Trevor Adam Bulayima. All rights reserved. <button id="adminOpen" type="button" class="ml-2 underline decoration-dotted hover:text-primary-600">Admin</button></p>
     <p class="font-mono">AI &bull; Data &bull; Networks &bull; Software &mdash; Kinshasa</p>
   </div>
 </footer>
@@ -2079,6 +2124,32 @@ svg.ic{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex:no
       </div>
     </div>
   </div>
+</div>
+
+<!-- ADMIN: CHANGE PHOTO -->
+<div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+  <form id="adminForm" class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 space-y-5">
+    <div class="flex items-start justify-between gap-4">
+      <h3 id="adminTitle" class="text-xl font-extrabold text-slate-900 dark:text-white">Change photo</h3>
+      <button type="button" id="adminClose" aria-label="Close" class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-lg"><i data-i="x"></i></button>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="w-20 h-20 rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0"><img id="adminPreview" src="" alt="" class="w-full h-full object-cover"></div>
+      <div class="min-w-0">
+        <label for="adminFile" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Choose a photo</label>
+        <input type="file" id="adminFile" accept="image/*" class="block w-full text-sm text-slate-600 dark:text-slate-300 file:mr-3 file:px-4 file:py-2 file:rounded-xl file:border-0 file:bg-primary-600 file:text-white file:font-semibold">
+      </div>
+    </div>
+    <div>
+      <label for="adminPass" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Admin password</label>
+      <input type="password" id="adminPass" autocomplete="current-password" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-base focus:outline-none focus:ring-2 focus:ring-primary-500">
+    </div>
+    <p id="adminMsg" class="hidden text-sm font-semibold" role="status"></p>
+    <div class="flex flex-wrap justify-end gap-3">
+      <button type="button" id="adminCancel" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cancel</button>
+      <button type="submit" id="adminSave" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-primary-600 hover:bg-primary-700 text-white">Upload</button>
+    </div>
+  </form>
 </div>
 
 <div id="toastNotification" class="hidden fixed top-20 right-5 z-50 bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs font-semibold flex items-center gap-2.5" role="status">
@@ -2218,6 +2289,30 @@ const SUPABASE_URL='https://dzdrulrretiqgidmtqtr.supabase.co';
 const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6ZHJ1bHJyZXRpcWdpZG10cXRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwNjA3NjMsImV4cCI6MjExMTYzNjc2M30.O9RDV1f_rbjNlaIyhQ8EBdPtLfRcVq0lZrKxH4oVu9I'; // public anon key: safe in the page, the database only lets visitors send messages
 const sbClient=(window.supabase&&SUPABASE_URL.indexOf('YOUR-')<0)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 
+/* Profile photo: stored in Supabase Storage, changed from the footer "Admin" link */
+const PHOTO_URL=SUPABASE_URL+'/storage/v1/object/public/site/profile.jpg';
+{const me=$('me');let tried=0;me.onerror=()=>{if(!tried){tried=1;me.src='photo.jpg'}else{me.removeAttribute('src');me.style.display='none'}};me.src=PHOTO_URL+'?v='+Math.floor(Date.now()/60000);}
+const squash=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=600,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/3,m,m,0,0,z,z);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('bad')),'image/jpeg',.86)};im.onerror=()=>no(new Error('bad'));im.src=u});
+let adminBlob=null;
+const adminMsg=(t,good)=>{const m=$('adminMsg');m.textContent=L(t);m.className='text-sm font-semibold '+(good?'text-emerald-600':'text-rose-500');};
+const adminShow=on=>{$('adminModal').classList.toggle('hidden',!on);document.body.style.overflow=on?'hidden':'';if(on){adminBlob=null;$('adminFile').value='';$('adminPreview').src=$('me').src||'';$('adminMsg').className='hidden';tr($('adminModal'));$('adminFile').focus()}};
+$('adminOpen').addEventListener('click',()=>adminShow(true));
+$('adminClose').addEventListener('click',()=>adminShow(false));$('adminCancel').addEventListener('click',()=>adminShow(false));
+$('adminModal').addEventListener('click',e=>{if(e.target===$('adminModal'))adminShow(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('adminModal').classList.contains('hidden'))adminShow(false)});
+$('adminFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{adminBlob=await squash(f);$('adminPreview').src=URL.createObjectURL(adminBlob)}catch(x){adminBlob=null;adminMsg('This file is not a photo.',false)}});
+$('adminForm').addEventListener('submit',async e=>{e.preventDefault();
+ if(!adminBlob)return adminMsg('Choose a photo first.',false);
+ const pw=$('adminPass').value;if(!pw)return adminMsg('Enter your admin password.',false);
+ const fd=new FormData();fd.append('password',pw);fd.append('photo',adminBlob,'profile.jpg');
+ $('adminSave').disabled=true;adminMsg('Uploading…',true);
+ try{const r=await fetch(SUPABASE_URL+'/functions/v1/upload-photo',{method:'POST',body:fd});const d=await r.json().catch(()=>({}));
+  if(r.ok&&d.ok){$('me').style.display='';$('me').src=PHOTO_URL+'?v='+Date.now();$('adminPass').value='';adminMsg('Photo updated. Everyone now sees the new photo.',true);setTimeout(()=>adminShow(false),1600)}
+  else adminMsg(d.error==='wrong_password'?'Wrong password.':d.error==='not_configured'?'Set ADMIN_PASSWORD in Supabase first.':'Upload failed. Try again.',false)}
+ catch(x){adminMsg('Upload failed. Check your connection.',false)}
+ $('adminSave').disabled=false;});
+
+
 /* Contact form: saves the message in Supabase, with WhatsApp and email as backup */
 $('contactForm').addEventListener('submit',async e=>{e.preventDefault();
  const nm=$('senderName').value.trim(),ct=$('senderContact').value.trim(),sb=$('subjectSelect').value,ms=$('messageBody').value.trim();
@@ -2332,6 +2427,7 @@ const FR={
 "Email copied":"E-mail copié","Number copied":"Numéro copié",
 "© 2026 Trevor Adam Bulayima. All rights reserved.":"© 2026 Trevor Adam Bulayima. Tous droits réservés.",
 "AI • Data • Networks • Software — Kinshasa":"IA • Données • Réseaux • Logiciels — Kinshasa","Choose language":"Choisir la langue",
+"Change photo":"Changer la photo","Choose a photo":"Choisir une photo","Admin password":"Mot de passe admin","Cancel":"Annuler","Upload":"Envoyer","Uploading…":"Envoi en cours…","Choose a photo first.":"Choisissez d'abord une photo.","Enter your admin password.":"Entrez votre mot de passe admin.","This file is not a photo.":"Ce fichier n'est pas une photo.","Photo updated. Everyone now sees the new photo.":"Photo mise à jour. Tout le monde voit maintenant la nouvelle photo.","Wrong password.":"Mot de passe incorrect.","Set ADMIN_PASSWORD in Supabase first.":"Ajoutez d'abord ADMIN_PASSWORD dans Supabase.","Upload failed. Try again.":"L'envoi a échoué. Réessayez.","Upload failed. Check your connection.":"L'envoi a échoué. Vérifiez votre connexion.",
 "Send my message":"Envoyer mon message","Sending…":"Envoi…","Message sent! I will reply soon.":"Message envoyé ! Je vous réponds très vite.","You can also reach me directly:":"Vous pouvez aussi me joindre directement :"
 };
 let LANG='en';
